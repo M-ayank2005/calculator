@@ -1,3 +1,4 @@
+import OfflineStatus from './OfflineStatus';
 import { useState, useRef, useEffect } from "react";
 import {
   Calculator as Calc,
@@ -87,7 +88,9 @@ export default function App() {
             <img src={process.env.PUBLIC_URL + "/forma.svg"} alt="" />
             Forma
           </button>
+          <OfflineStatus />
           <button
+
             className="shortcut"
             title="Keyboard shortcuts"
             aria-label="Keyboard shortcuts"

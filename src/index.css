@@ -754,3 +754,27 @@ dialog .row {
     margin: 13px 0;
   }
 }
+
+.connection {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.2;
+}
+.connection::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: #db762c;
+  border-radius: 50%;
+}
+.connection.ready::before { background: #39905d; }
+@media (max-width: 480px) {
+  .connection { font-size: 11px; max-width: 65px; }
+  .bar { gap: 6px; }
+  .bar .brand { font-size: 21px; gap: 3px; }
+  .brand img { width: 24px; }
+}

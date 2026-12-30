@@ -92,6 +92,7 @@ export default function Scanner({ onText }) {
         window.location.href,
       ).href;
       const reader = await createWorker("eng", 1, {
+        workerBlobURL: false,
         workerPath: path + "worker.min.js",
         corePath: path + "tesseract-core-lstm.wasm.js",
         langPath: path.slice(0, -1),

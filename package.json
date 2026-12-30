@@ -19,7 +19,7 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build",
+    "build": "react-scripts build && node build-worker.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "prebuild": "node prepare-ocr.js",
