@@ -267,11 +267,23 @@ dialog {
 .display,
 .preview {
   white-space: nowrap;
-  overflow: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
   text-align: right;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+}
+.display::-webkit-scrollbar,
+.preview::-webkit-scrollbar {
+  display: none;
+}
+/* Keep long expressions scrollable from the first character to the last. */
+.display > span:not(.sr) {
+  flex: none;
+  margin-inline-start: auto;
 }
 .display {
+  display: flex;
+  align-items: center;
   font-size: 44px;
   height: 64px;
   line-height: 62px;
@@ -286,11 +298,10 @@ dialog {
   display: inline-flex;
   gap: 0.14em;
   font-size: 52px;
-  transform: skew(-5deg);
   padding: 0 4px;
-  vertical-align: middle;
 }
 .unit {
+  transform: skew(-5deg);
   width: 0.59em;
   height: 1em;
   position: relative;
