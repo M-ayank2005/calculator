@@ -3,6 +3,28 @@ import { Camera, Upload } from "lucide-react";
 import { normalize } from "./math";
 
 export default function Scanner({ onText }) {
+  const [readerState, setReaderState] = useState("available");
+  useEffect(() => {
+    const service = navigator.serviceWorker;
+    if (!service || process.env.NODE_ENV !== "production") return;
+    function receive(event) {
+      if (event.data?.readerStatus) setReaderState(event.data.readerStatus);
+    }
+    service.addEventListener("message", receive);
+    service.ready.then((registration) =>
+      registration.active?.postMessage("reader-status"),
+    );
+    return () => service.removeEventListener("message", receive);
+  }, []);
+  function downloadReader() {
+    const controller = navigator.serviceWorker?.controller;
+    if (!controller) {
+      setReaderState("session");
+      return;
+    }
+    setReaderState("loading");
+    controller.postMessage("download-reader");
+  }
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
@@ -125,6 +147,27 @@ export default function Scanner({ onText }) {
       setBusy(false);
     }
   }
+  if (!["ready", "session"].includes(readerState)) {
+    return (
+      <div>
+        <p>
+          Download the photo reader once for offline scans (up to 7 MB). Images
+          stay on this device. You can type a problem below without downloading
+          anything.
+        </p>
+        <button
+          className="action"
+          disabled={readerState === "loading"}
+          onClick={downloadReader}
+        >
+          {readerState === "loading" ? "Downloading…" : "Download photo reader"}
+        </button>
+        {readerState === "failed" && (
+          <p role="alert">Download failed. Reconnect and try again.</p>
+        )}
+      </div>
+    );
+  }
   function fileInput(camera) {
     return (
       <label className="action">
@@ -156,6 +199,9 @@ export default function Scanner({ onText }) {
         Use one printed line. Images stay on this device. Handwriting, powers
         and stacked fractions may need correction.
       </p>
+      {readerState === "session" && (
+        <p>Offline storage unavailable. Scanning may download up to 7 MB.</p>
+      )}
       <div className="row">
         {fileInput(true)}
         {fileInput(false)}

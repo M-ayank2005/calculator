@@ -1,4 +1,4 @@
-import OfflineStatus from './OfflineStatus';
+import OfflineStatus from "./OfflineStatus";
 import { useState, useRef, useEffect } from "react";
 import {
   Calculator as Calc,
@@ -90,7 +90,6 @@ export default function App() {
           </button>
           <OfflineStatus />
           <button
-
             className="shortcut"
             title="Keyboard shortcuts"
             aria-label="Keyboard shortcuts"

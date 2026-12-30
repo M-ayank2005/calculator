@@ -10,11 +10,13 @@ Use Node.js 26.x and npm. Run `npm ci`, then `npm start`. Run `npm test -- --wat
 
 ## Offline use
 
-Visit the production site over HTTPS (or localhost) once while online. Wait for **Offline ready** before closing the tab. You can reopen the same address in that browser without a connection, including for Photo solve. **Offline except photos** means only the core tools were cached. Reopen online to retry the photo download (about 6.7 MB before transfer compression).
+Visit the production site over HTTPS (or localhost) once while online. Wait for **Offline ready** before closing the tab. Reopen the same address in that browser to use the calculator, equations, graphing and converter offline.
+
+**Photo solve** is optional. Opening the site or the Photo solve tab does not download the reader. Select **Download photo reader** (up to 7 MB) while online to enable it. Wait for the Camera and Upload image buttons before disconnecting. The reader cache survives app updates when its files are unchanged.
 
 The production build generates a service worker from the hashed asset manifest. It stores only the app shell, scripts, styles, icon and OCR assets. It does not cache photos or arbitrary requests. Close all tabs of the previous release to activate an update. Browser storage eviction, private browsing or clearing site data can remove the cache. Development mode does not register a service worker.
 
-To test, serve the production build with `python -m http.server 8080 -d build`, wait for the ready indicator, close the tab, stop the server and reopen the same URL. Check the calculator, equations, graph, converter and scan an image you have not used before.
+To test, serve the production build with `python -m http.server 8080 -d build`, wait for the ready indicator, close the tab, stop the server and reopen the same URL. Check the calculator, equations, graph, converter and, if you downloaded the reader, scan an image you have not used before.
 
 ## Using the tools
 
